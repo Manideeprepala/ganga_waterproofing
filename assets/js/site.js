@@ -41,4 +41,12 @@
       if(!isOpen){ item.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
     });
   });
+  // Track call and WhatsApp taps per page in Google Analytics
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a || typeof window.gtag !== 'function') return;
+    var href = a.getAttribute('href') || '';
+    var name = href.indexOf('tel:') === 0 ? 'call_click' : (href.indexOf('wa.me') !== -1 ? 'whatsapp_click' : '');
+    if(name) window.gtag('event', name, { page_path: location.pathname, link_text: (a.textContent || '').trim().slice(0, 60) });
+  });
 })();
